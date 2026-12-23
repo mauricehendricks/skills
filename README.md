@@ -6,6 +6,7 @@ A growing collection of reusable agent skills for a wide range of tasks and work
 
 | Skill | Purpose |
 | --- | --- |
+| [3D Asset Pipeline](3d-asset-pipeline/SKILL.md) | Plan, build, and review game-ready 3D assets from the first concept through in-engine testing. |
 | [Content Story Architect](content-story-architect/SKILL.md) | Develop content ideas, expand seeds into distinct Idea Clusters, and create hooks, scripts, and revisions using storytelling frameworks and progression mechanics. |
 
 ## Using a skill
@@ -19,6 +20,10 @@ npx skills@latest add mauricehendricks/skills
 Choose the skills and supported agents you want during installation.
 
 Open a skill's directory for its instructions and supporting documentation. To install manually, copy that directory into the skills directory supported by your agent.
+
+## 3D Asset Pipeline
+
+Start with a concept or bring an existing model for a topology audit. The skill covers multiview generation in Tripo, mesh cleanup, rigging, and animation in Blender, and import and testing in Unity or Unreal Engine.
 
 ## Content Story Architect
 
