@@ -10,7 +10,7 @@ Start at the requested stage. Use this guide for a single audit, a production de
 ## Learning resources
 
 - For shading, material handoff, UVs, texture masks or a first custom shader, see [Rendering](Resources/RENDERING.md).
-- For motion planning, coaching or reviewing a performance, see [Disney's 12 principles of animation](Resources/ANIMATION.md).
+- For motion planning, coaching or reviewing a performance, see [The 12 principles of animation](Resources/ANIMATION.md).
 
 ## Establish the brief
 
