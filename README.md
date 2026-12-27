@@ -44,11 +44,7 @@ Set-Location "$HOME\Repos\Skills"
 | PowerShell command | Action |
 | --- | --- |
 | `.\install-dev.ps1` | Open the interactive folder checklist. |
-| `.\install-dev.ps1 -Destination "$HOME\.agents\skills"` | Link skills directly into the shared folder. |
-| `.\install-dev.ps1 -Destination "$HOME\.claude\skills"` | Link skills directly into the Claude Code folder. |
-| `.\install-dev.ps1 -Destination "D:\Tools\My Agent\skills"` | Use a custom folder. Replace the example path with your own. |
-
-`-Destination` skips the checklist and creates the specified directory if needed.
+| `.\install-dev.ps1 -Destination "<path>"` | Skip the checklist and link skills directly into the specified folder, creating it if needed. |
 
 ### Checklist controls
 
