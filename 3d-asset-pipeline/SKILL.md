@@ -7,6 +7,11 @@ description: Direct and produce game-ready 3D assets from original concepts thro
 
 Start at the requested stage. Use this guide for a single audit, a production decision or an entire asset. Respect the requested scope. For an audit, inspect without saving changes. For a reference request, show the workflow below and explain only the relevant branches.
 
+## Learning resources
+
+- For shading, material handoff, UVs, texture masks or a first custom shader, see [Rendering](Resources/RENDERING.md).
+- For motion planning, coaching or reviewing a performance, see [Disney's 12 principles of animation](Resources/ANIMATION.md).
+
 ## Establish the brief
 
 Identify the asset's role, emotional intent, signature features, camera distance, interactions, animation extremes, target platform, engine and constraints. Read existing project conventions first. Ask only for missing decisions that materially change the work. If the engine is undecided, keep the master editable and defer target-specific settings.
