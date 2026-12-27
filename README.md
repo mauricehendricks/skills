@@ -21,6 +21,28 @@ Choose the skills and supported agents you want during installation.
 
 Open a skill's directory for its instructions and supporting documentation. To install manually, copy that directory into the skills directory supported by your agent.
 
+## Windows development install
+
+From a local clone, run these commands in PowerShell at the repository root.
+
+```powershell
+.\install.ps1 -WhatIf
+.\install.ps1
+```
+
+The script looks for a SKILL.md directly inside each top-level skill folder in this checkout. It skips linked source folders. It creates a junction per skill in `~\.agents\skills`. Use `-Destination` to target another skills directory. It never scans other installations or downloads skills.
+
+Existing links to the same folder are skipped. A same-name copy or different link stays untouched and produces a warning and a nonzero exit after the remaining skills are processed. Unrelated entries stay in place.
+
+For [Claude Code personal skills](https://code.claude.com/docs/en/skills), run a separate pass targeting its own directory.
+
+```powershell
+.\install.ps1 -Destination "$HOME\.claude\skills" -WhatIf
+.\install.ps1 -Destination "$HOME\.claude\skills"
+```
+
+Keep the clone at a stable path. Edits and pulled updates are visible through existing links. Rerun the installer after adding new skills. It does not prune links for renamed or removed skills.
+
 ## 3D Asset Pipeline
 
 Start with a concept or bring an existing model for a topology audit. The skill covers multiview generation in Tripo, mesh cleanup, rigging, and animation in Blender, and import and testing in Unity or Unreal Engine.
