@@ -34,7 +34,14 @@ The script looks for a SKILL.md directly inside each top-level skill folder in t
 
 Existing links to the same folder are skipped. A same-name copy or different link stays untouched and produces a warning and a nonzero exit after the remaining skills are processed. Unrelated entries stay in place.
 
-For [Claude Code personal skills](https://code.claude.com/docs/en/skills), run a separate pass targeting its own directory.
+To link both Codex and Claude Code, use the optional `-All` flag. This creates both skills directories if missing, even when an agent is uninstalled. Omit the flag for Codex alone. Choose either `-All` or `-Destination` per run.
+
+```powershell
+.\install.ps1 -All -WhatIf
+.\install.ps1 -All
+```
+
+For [Claude Code personal skills](https://code.claude.com/docs/en/skills) alone, target its directory directly.
 
 ```powershell
 .\install.ps1 -Destination "$HOME\.claude\skills" -WhatIf
