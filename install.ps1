@@ -1,5 +1,5 @@
 # Link top-level skills from this checkout into a Windows agent skills directory.
-[CmdletBinding(SupportsShouldProcess, DefaultParameterSetName = 'Interactive')]
+[CmdletBinding(DefaultParameterSetName = 'Interactive')]
 param(
     [Parameter(ParameterSetName = 'Single')]
     [string]$Destination = (Join-Path $HOME '.agents\skills'),
@@ -74,7 +74,7 @@ foreach ($target in $destinations) {
         if (!(Test-Path -LiteralPath $Destination -PathType Container)) { throw "Expected a directory at $Destination" }
         # Include hidden entries and broken links so names are never silently reused.
         Get-ChildItem -LiteralPath $Destination -Force | ForEach-Object { $entries[$_.Name] = $_ }
-    } elseif ($PSCmdlet.ShouldProcess($Destination, 'Create skills directory')) {
+    } else {
         [void][IO.Directory]::CreateDirectory($Destination)
     }
 
@@ -89,7 +89,7 @@ foreach ($target in $destinations) {
                 Write-Warning "Conflict at $path. Left untouched. Expected a link to $($skill.FullName)"
                 $conflicts++
             }
-        } elseif ($PSCmdlet.ShouldProcess($path, "Create junction to $($skill.FullName)")) {
+        } else {
             New-Item -ItemType Junction -Path $path -Target $skill.FullName | Out-Null
             Write-Output "Linked: $path"
         }

@@ -23,10 +23,9 @@ Open a skill's directory for its instructions and supporting documentation. To i
 
 ## Windows development install
 
-From a local clone, run these commands in PowerShell at the repository root.
+For live development, run the following in PowerShell at the root of a local clone. Each junction points directly into the checkout so edits are immediately visible.
 
 ```powershell
-.\install.ps1 -WhatIf
 .\install.ps1
 ```
 
@@ -39,7 +38,7 @@ The checklist opens automatically. Only the shared folder `~/.agents/skills` sta
 | Enter | Apply the checked destinations |
 | Esc or Q | Cancel without changes |
 
-An empty selection does nothing. Unchecking a folder leaves its existing links in place. Use `-WhatIf` for a preview. The previous `-Select` flag remains optional.
+An empty selection does nothing. Unchecking a folder leaves its existing links in place. The previous `-Select` flag remains optional.
 
 Each selected directory gets a junction for each unlinked top-level folder in this checkout containing a SKILL.md. Existing links to the same location are skipped. Conflicts are left untouched and reported after processing. No skills are downloaded.
 
