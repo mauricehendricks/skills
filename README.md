@@ -30,16 +30,20 @@ From a local clone, run these commands in PowerShell at the repository root.
 .\install.ps1
 ```
 
-The script looks for a SKILL.md directly inside each top-level skill folder in this checkout. It skips linked source folders. It creates a junction per skill in `~\.agents\skills`. Use `-Destination` to target another skills directory. It never scans other installations or downloads skills.
+The script looks for a SKILL.md directly inside each top-level skill folder in this checkout. It skips linked source folders. It creates a junction per skill in `~\.agents\skills`. Use `-Destination` to target another skills directory. Only this checkout supplies skills. The installer never downloads them.
 
 Existing links to the same folder are skipped. A same-name copy or different link stays untouched and produces a warning and a nonzero exit after the remaining skills are processed. Unrelated entries stay in place.
 
-To link both Codex and Claude Code, use the optional `-All` flag. This creates both skills directories if missing, even when an agent is uninstalled. Omit the flag for Codex alone. Choose either `-All` or `-Destination` per run.
+Use the interactive picker to choose multiple destinations. This replaces the old `-All` option.
 
 ```powershell
-.\install.ps1 -All -WhatIf
-.\install.ps1 -All
+.\install.ps1 -Select -WhatIf
+.\install.ps1 -Select
 ```
+
+The shared directory is checked by default. The picker also lists existing `~/.*/skills` directories one level below your Windows home folder. These are candidates only. A folder may belong to an unrelated tool or a removed agent. Check the paths before continuing.
+
+Type numbers such as `2,4` and press Enter to toggle those boxes. Press Enter on an empty line to apply the checked choices or type `Q` to cancel. An empty selection does nothing. Unchecking a folder leaves existing links in place. Use `-Destination` separately for a path outside the list.
 
 For [Claude Code personal skills](https://code.claude.com/docs/en/skills) alone, target its directory directly.
 

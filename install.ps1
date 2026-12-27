@@ -3,8 +3,8 @@
 param(
     [Parameter(ParameterSetName = 'Single')]
     [string]$Destination = (Join-Path $HOME '.agents\skills'),
-    [Parameter(ParameterSetName = 'Both', Mandatory)]
-    [switch]$All
+    [Parameter(ParameterSetName = 'Interactive', Mandatory)]
+    [switch]$Select
 )
 
 $ErrorActionPreference = 'Stop'
@@ -17,7 +17,42 @@ $skills = @(Get-ChildItem -LiteralPath $PSScriptRoot -Directory | Where-Object {
 if (!$skills.Count) { Write-Output 'No top-level skills found.'; return }
 
 $destinations = @($Destination)
-if ($All) { $destinations += Join-Path $HOME '.claude\skills' }
+if ($Select) {
+    $folders = @($Destination)
+    foreach ($dir in Get-ChildItem -LiteralPath $HOME -Directory -Force -Filter '.*' | Sort-Object Name) {
+        if ($dir.Name -eq '.agents') { continue }
+        $candidate = Join-Path $dir.FullName 'skills'
+        if (Test-Path -LiteralPath $candidate -PathType Container -ErrorAction SilentlyContinue) {
+            $folders += $candidate
+        }
+    }
+
+    $checked = [bool[]]::new($folders.Count)
+    $checked[0] = $true
+    while ($true) {
+        Write-Host 'Choose skill destinations (first folder is shared)'
+        for ($i = 0; $i -lt $folders.Count; $i++) {
+            $mark = if ($checked[$i]) { 'x' } else { ' ' }
+            Write-Host ('  [{0}] {1}. {2}' -f $mark, ($i + 1), $folders[$i])
+        }
+        $choice = Read-Host 'Toggle numbers (e.g. 2,3), Enter to continue, Q to cancel'
+        if ($null -eq $choice -or $choice.Trim() -eq 'q') { return }
+        if (!$choice.Trim()) { break }
+        $numbers = $choice.Trim() -split '[,\s]+' | Select-Object -Unique
+        if (@($numbers | Where-Object { $_ -notmatch '^[1-9][0-9]{0,8}$' -or [int]$_ -gt $folders.Count }).Count) {
+            Write-Warning 'Enter only the numbers shown.'
+            continue
+        }
+        foreach ($number in $numbers) {
+            $index = [int]$number - 1
+            $checked[$index] = !$checked[$index]
+        }
+    }
+    $destinations = @(for ($i = 0; $i -lt $folders.Count; $i++) {
+        if ($checked[$i]) { $folders[$i] }
+    })
+    if (!$destinations.Count) { Write-Output 'No destinations selected.'; return }
+}
 $conflicts = 0
 foreach ($target in $destinations) {
     $Destination = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($target)
