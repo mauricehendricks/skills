@@ -30,25 +30,23 @@ From a local clone, run these commands in PowerShell at the repository root.
 .\install.ps1
 ```
 
-The script looks for a SKILL.md directly inside each top-level skill folder in this checkout. It skips linked source folders. It creates a junction per skill in `~\.agents\skills`. Use `-Destination` to target another skills directory. Only this checkout supplies skills. The installer never downloads them.
+The checklist opens automatically. Only the shared folder `~/.agents/skills` starts checked. You can uncheck it like any other folder. Other choices come from existing `~/.*/skills` directories in your home folder. Review the paths since old installations can leave directories behind.
 
-Existing links to the same folder are skipped. A same-name copy or different link stays untouched and produces a warning and a nonzero exit after the remaining skills are processed. Unrelated entries stay in place.
+| Key | Action |
+| --- | --- |
+| Up / Down | Move the pointer |
+| Space | Toggle the current folder |
+| Enter | Apply the checked destinations |
+| Esc or Q | Cancel without changes |
 
-Use the interactive picker to choose multiple destinations. This replaces the old `-All` option.
+An empty selection does nothing. Unchecking a folder leaves its existing links in place. Use `-WhatIf` for a preview. The previous `-Select` flag remains optional.
 
-```powershell
-.\install.ps1 -Select -WhatIf
-.\install.ps1 -Select
-```
+Each selected directory gets a junction for each unlinked top-level folder in this checkout containing a SKILL.md. Existing links to the same location are skipped. Conflicts are left untouched and reported after processing. No skills are downloaded.
 
-The shared directory is checked by default. The picker also lists existing `~/.*/skills` directories one level below your Windows home folder. These are candidates only. A folder may belong to an unrelated tool or a removed agent. Check the paths before continuing.
-
-Type numbers such as `2,4` and press Enter to toggle those boxes. Press Enter on an empty line to apply the checked choices or type `Q` to cancel. An empty selection does nothing. Unchecking a folder leaves existing links in place. Use `-Destination` separately for a path outside the list.
-
-For [Claude Code personal skills](https://code.claude.com/docs/en/skills) alone, target its directory directly.
+For unattended use, bypass the checklist with an explicit destination such as the shared folder or [Claude Code personal skills](https://code.claude.com/docs/en/skills).
 
 ```powershell
-.\install.ps1 -Destination "$HOME\.claude\skills" -WhatIf
+.\install.ps1 -Destination "$HOME\.agents\skills"
 .\install.ps1 -Destination "$HOME\.claude\skills"
 ```
 
