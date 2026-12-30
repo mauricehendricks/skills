@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unity Ads and LevelPlay"
+  short_description: "Integrate and test Unity Ads through LevelPlay"
+  default_prompt: "Use $unity-ads-levelplay to configure Unity Ads bidding and verify test interstitials in a Unity project."

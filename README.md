@@ -8,6 +8,7 @@ A growing collection of reusable agent skills for a wide range of tasks and work
 | --- | --- |
 | [3D Asset Pipeline](3d-asset-pipeline/SKILL.md) | Plan, build, and review game-ready 3D assets from the first concept through in-engine testing. |
 | [Content Story Architect](content-story-architect/SKILL.md) | Develop content ideas, expand seeds into distinct idea clusters, and create hooks, scripts, and revisions using storytelling frameworks and progression mechanics. |
+| [Unity Ads and LevelPlay](unity-ads-levelplay/SKILL.md) | Configure Unity Ads bidding, test interstitials on mobile, and verify ad-free releases. |
 
 ## Using a skill
 
